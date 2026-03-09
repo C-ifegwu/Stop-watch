@@ -23,6 +23,10 @@ namespace StopwatchApp
         private StopwatchModel _stopwatch;
         private System.Windows.Threading.DispatcherTimer _timer;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MainWindow"/> class.
+        /// Sets up the timer and UI state.
+        /// </summary>
         public MainWindow()
         {
             InitializeComponent();
@@ -36,15 +40,22 @@ namespace StopwatchApp
             UpdateUI();
         }
 
+        /// <summary>
+        /// Handles the tick event of the DispatcherTimer and increments the stopwatch model.
+        /// </summary>
         private void Timer_Tick(object? sender, EventArgs e)
         {
             _stopwatch.Tick();
             UpdateUI();
         }
 
+        /// <summary>
+        /// Updates the UI elements based on the current state of the StopwatchModel.
+        /// Displays the time in the required format: 00:00:00 (hh:mm:ss).
+        /// </summary>
         private void UpdateUI()
         {
-            TimerLabel.Text = $"{_stopwatch.Hours:D2}:{_stopwatch.Minutes:D2}:{_stopwatch.Seconds:D2}";
+            TimerLabel.Text = $"{_stopwatch.Hours:D2}:{_stopwatch.Minutes:D2}:{_stopwatch.Seconds:D2} (hh:mm:ss)";
             
             if (_stopwatch.IsStopped)
             {
@@ -64,6 +75,9 @@ namespace StopwatchApp
             }
         }
 
+        /// <summary>
+        /// Starts the stopwatch and the UI timer.
+        /// </summary>
         private void StartButton_Click(object sender, RoutedEventArgs e)
         {
             _stopwatch.Start();
@@ -71,6 +85,9 @@ namespace StopwatchApp
             UpdateUI();
         }
 
+        /// <summary>
+        /// Pauses the stopwatch.
+        /// </summary>
         private void PauseButton_Click(object sender, RoutedEventArgs e)
         {
             _stopwatch.Pause();
@@ -78,6 +95,9 @@ namespace StopwatchApp
             UpdateUI();
         }
 
+        /// <summary>
+        /// Resumes the stopwatch from its paused state.
+        /// </summary>
         private void ResumeButton_Click(object sender, RoutedEventArgs e)
         {
             _stopwatch.Resume();
@@ -88,6 +108,9 @@ namespace StopwatchApp
             UpdateUI();
         }
 
+        /// <summary>
+        /// Resets the stopwatch back to zero.
+        /// </summary>
         private void ResetButton_Click(object sender, RoutedEventArgs e)
         {
             _stopwatch.Reset();
@@ -95,6 +118,9 @@ namespace StopwatchApp
             UpdateUI();
         }
 
+        /// <summary>
+        /// Stops the stopwatch completely, leaving the last time displayed.
+        /// </summary>
         private void StopButton_Click(object sender, RoutedEventArgs e)
         {
             _stopwatch.Stop();
